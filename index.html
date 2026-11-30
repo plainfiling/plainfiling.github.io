@@ -9,7 +9,10 @@
 <body>
 <header class="topbar">
   <button class="btn burger" id="burger" aria-label="Open filings menu" aria-expanded="false">&#9776; Filings</button>
-  <div class="brand">Plain Filing</div>
+  <div class="searchwrap">
+    <input id="tickerSearch" type="search" placeholder="Search ticker or company…" autocomplete="off" aria-label="Search for a stock ticker">
+    <div class="results" id="tickerResults" hidden></div>
+  </div>
   <a class="btn" href="#stocks" id="stocksBtn">Stocks &darr;</a>
 </header>
 <div class="overlay" id="overlay"></div>
@@ -25,13 +28,15 @@
 <main>
   <div class="kicker">Plain Filing · free public information</div>
   <h1>SEC filings, in plain words</h1>
-  <p class="sub">Machine-written summaries of public company filings. Every filing links to the original. First example: Sidus Space (NASDAQ: SIDU).</p>
-  <div class="notice"><strong>Information only. Not financial advice.</strong> No price targets and no recommendation to buy or sell. The broker names at the bottom are just places that offer this stock; this page earns nothing from them. Summaries are made by a computer and can be wrong — read the original before relying on anything. Unofficial; not affiliated with the SEC, TradingView, or any company or broker mentioned.</div>
+  <p class="sub">Search any SEC-listed ticker above to see its price and filing list. Summaries are machine-written; every filing links to the original. Starts with Sidus Space (NASDAQ: SIDU).</p>
+  <div class="notice"><strong>Information only. Not financial advice.</strong> No price targets and no recommendation to buy or sell. The broker names at the bottom are just places that offer the stock; this page earns nothing from them. Summaries are made by a computer and can be wrong — read the original before relying on anything. Unofficial; not affiliated with the SEC, TradingView, or any company or broker mentioned.</div>
 
   <div class="card">
-    <div class="meta">NASDAQ: SIDU</div>
-    <h2>Price</h2>
-    <div class="tradingview-widget-container">
+    <div class="meta">Now viewing</div>
+    <h2 id="tickerTitle">SIDU · Sidus Space, Inc.</h2>
+    <p class="plainnote">Search another ticker or company above to switch the chart and the filing list.</p>
+    <div class="chips" id="recentTickers"></div>
+    <div id="chartHost">
       <div class="tradingview-widget-container__widget"></div>
       <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/symbols/NASDAQ-SIDU/" rel="noopener" target="_blank"><span class="blue-text">SIDU price</span></a> by TradingView</div>
       <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js" async>
@@ -61,7 +66,7 @@
     <p class="note">Price and quote by TradingView. Free quotes may be delayed — check the broker for an executable price.</p>
   </div>
 
-  <h2>Filings</h2>
+  <h2 id="filingHeading">SIDU filings</h2>
   <p class="plainnote" id="summaryNote">Loading the filing list from the SEC…</p>
   <div class="controls">
     <label for="sort">Sort:</label>
@@ -80,13 +85,13 @@
   <div class="card" id="stocks">
     <div class="meta">Where shares are traded</div>
     <h2>If you're interested in buying shares</h2>
-    <p class="note">These brokers let you search for the ticker SIDU. This is a plain list, not a recommendation — do your own research first.</p>
+    <p class="note" id="brokerLine">These brokers let you search for the ticker SIDU. This is a plain list, not a recommendation — do your own research first.</p>
     <ul>
-      <li><a href="https://robinhood.com/stocks/SIDU" target="_blank" rel="noopener">Robinhood</a> — direct SIDU page</li>
-      <li><a href="https://www.fidelity.com/" target="_blank" rel="noopener">Fidelity</a> — search SIDU on their site</li>
-      <li><a href="https://www.schwab.com/" target="_blank" rel="noopener">Charles Schwab</a> — search SIDU on their site</li>
-      <li><a href="https://us.etrade.com/" target="_blank" rel="noopener">E*TRADE</a> — search SIDU on their site</li>
-      <li><a href="https://www.interactivebrokers.com/" target="_blank" rel="noopener">Interactive Brokers</a> — search SIDU on their site</li>
+      <li><a id="robinhoodLink" href="https://robinhood.com/stocks/SIDU" target="_blank" rel="noopener">Robinhood</a><span id="robinhoodNote"> — direct SIDU page</span></li>
+      <li><a href="https://www.fidelity.com/" target="_blank" rel="noopener">Fidelity</a> — search the ticker on their site</li>
+      <li><a href="https://www.schwab.com/" target="_blank" rel="noopener">Charles Schwab</a> — search the ticker on their site</li>
+      <li><a href="https://us.etrade.com/" target="_blank" rel="noopener">E*TRADE</a> — search the ticker on their site</li>
+      <li><a href="https://www.interactivebrokers.com/" target="_blank" rel="noopener">Interactive Brokers</a> — search the ticker on their site</li>
     </ul>
     <p class="note">This page has no account, places no orders, and earns no commission from these links.</p>
   </div>
@@ -99,6 +104,7 @@
   </footer>
 </main>
 
+<script src="tickers.js"></script>
 <script src="summaries.js"></script>
 <script src="summaries2.js"></script>
 <script src="app.js"></script>
