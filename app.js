@@ -1,4 +1,4 @@
-const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+﻿const esc = s => String(s == null ? '' : s).replace(/[&<>\"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const drawer = document.getElementById('drawer');
 const overlay = document.getElementById('overlay');
 const burger = document.getElementById('burger');
@@ -256,10 +256,14 @@ async function loadFilings(t){
   document.getElementById('cards').innerHTML = '';
   document.getElementById('count').textContent = '';
   try {
-    const r = await fetch('https://data.sec.gov/submissions/CIK' + String(t.cik).padStart(10, '0') + '.json');
-    if (!r.ok) throw new Error('SEC returned ' + r.status);
-    const s = await r.json();
-    const rec = s.filings.recent;
+    let rec;
+    if (t.cik === 1879726 && typeof DEFAULT_FILINGS !== 'undefined') {
+      rec = DEFAULT_FILINGS;
+    } else {
+      const r = await fetch('https://data.sec.gov/submissions/CIK' + String(t.cik).padStart(10, '0') + '.json');
+      if (!r.ok) throw new Error('SEC returned ' + r.status);
+      rec = (await r.json()).filings.recent;
+    }
     for (let i = 0; i < rec.form.length; i++) {
       const acc = rec.accessionNumber[i], doc = rec.primaryDocument[i];
       if (!acc || !doc) continue;
