@@ -39,6 +39,8 @@ h2{font-size:20px;margin:0 0 6px}
 .meta{font:12px/1.4 system-ui,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 ul{margin:12px 0;padding-left:22px}li{margin:6px 0}
 .why{font-style:italic;margin-top:12px}
+.meaning{margin-top:14px;padding:10px 12px;border-left:3px solid var(--accent);background:#f2efe8;border-radius:0 6px 6px 0}
+.meaning p{margin:4px 0 0;font-size:14px}
 .note{font:13px/1.5 system-ui,sans-serif;color:var(--muted);margin:8px 0 0}
 a{color:var(--accent)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}

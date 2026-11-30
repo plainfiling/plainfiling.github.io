@@ -1,4 +1,4 @@
-const esc = s => String(s == null ? '' : s).replace(/[&<>\"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const drawer = document.getElementById('drawer');
 const overlay = document.getElementById('overlay');
 const burger = document.getElementById('burger');
@@ -137,7 +137,7 @@ function render(){
     h += '</div><h2>' + esc(f.form) + ' — what it is</h2><p class="plainnote">' + esc(formHelp(f.form)) + '</p>';
     if (f.bullets && f.bullets.length) {
       h += '<ul>' + f.bullets.map(b => '<li>' + esc(b) + '</li>').join('') + '</ul>';
-      if (f.why) h += '<p class="why">' + esc(f.why) + '</p>';
+      if (f.why) h += '<div class="meaning"><span class="meta">What it means for you</span><p>' + esc(f.why) + '</p></div>';
     } else {
       h += '<p class="plainnote">No plain-word summary yet for this filing. Use the original link below.</p>';
     }
@@ -273,9 +273,11 @@ async function loadFilings(t){
     const withSummary = filings.filter(f => f.bullets.length).length;
     viewMode = withSummary ? 'explained' : 'all';
     document.getElementById('summaryNote').textContent =
-      withSummary
-        ? 'Showing the ' + withSummary + ' filings with plain-word summaries. Use the button below to see all ' + filings.length + ' filings from the SEC.'
-        : 'No plain-word summaries for this ticker yet — all ' + filings.length + ' filings are listed with links to the originals.';
+      withSummary === filings.length
+        ? 'All ' + filings.length + ' filings have a plain-word summary and a "what it means" note. Every card links to the original.'
+        : withSummary
+          ? 'Showing the ' + withSummary + ' filings with plain-word summaries. Use the button below to see all ' + filings.length + ' filings from the SEC.'
+          : 'No plain-word summaries for this ticker yet — all ' + filings.length + ' filings are listed with links to the originals.';
     buildFormFilter();
     renderDrawer();
     render();
