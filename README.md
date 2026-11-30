@@ -7,8 +7,8 @@ The live page is at https://porkwrld999.github.io/plain-filing/
 ## What is on the page
 
 - Plain-word summaries of the newest SEC filings, each linked to the original filing.
-- A free embedded TradingView price chart for NASDAQ: SIDU (quotes may be delayed).
-- A clearly labeled link to trade SIDU on Robinhood, for convenience only. The site earns no commission and places no orders. Change the broker by editing the two `robinhood.com/stocks/SIDU` links in `index.html`.
+- A compact TradingView price display for NASDAQ: SIDU (free quotes may be delayed).
+- A plain list of places where someone could buy shares (Robinhood, Fidelity, Charles Schwab, E*TRADE, Interactive Brokers). Not a recommendation; the site earns no commission and places no orders.
 
 ## How it works
 

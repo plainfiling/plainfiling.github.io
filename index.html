@@ -19,10 +19,7 @@ h2{font-size:20px;margin:0 0 6px}
 ul{margin:12px 0;padding-left:22px}li{margin:6px 0}
 .why{font-style:italic;margin-top:12px}
 a{color:var(--accent)}
-.chartnote{font:13px/1.5 system-ui,sans-serif;color:var(--muted);margin:8px 0 14px}
-.buylink{font:14px/1.5 system-ui,sans-serif;margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line)}
-.tradebtn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:8px 14px;border-radius:6px;font:14px/1.4 system-ui,sans-serif}
-.tradebtn:hover{opacity:.9}
+.note{font:13px/1.5 system-ui,sans-serif;color:var(--muted);margin:8px 0 0}
 footer{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font:13px/1.5 system-ui,sans-serif}
 </style>
 </head>
@@ -30,34 +27,54 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;color:v
 <main>
 <div class="kicker">Plain Filing · free public information</div>
 <h1>SEC filings, in plain words</h1>
-<p class="sub">Machine-written summaries of public company filings. Every claim below links to the original filing. First example: Sidus Space (NASDAQ: <a href="https://robinhood.com/stocks/SIDU" target="_blank" rel="noopener">SIDU</a> — ticker link opens a broker page).</p>
-<div class="notice"><strong>Information only. Not financial advice.</strong> No price targets and no recommendation to buy or sell. A broker link is here for convenience; this site earns nothing from it. These summaries are made by a computer and can be wrong — read the original before relying on anything. Unofficial; not affiliated with the SEC, TradingView, Robinhood, or any company mentioned.</div>
+<p class="sub">Machine-written summaries of public company filings. Every claim below links to the original filing. First example: Sidus Space (NASDAQ: SIDU).</p>
+<div class="notice"><strong>Information only. Not financial advice.</strong> No price targets and no recommendation to buy or sell. The broker names below are just places that offer this stock; this page earns nothing from them. These summaries are made by a computer and can be wrong — read the original before relying on anything. Unofficial; not affiliated with the SEC, TradingView, or any company or broker mentioned.</div>
 
 <div class="card">
-<div class="meta">Price chart · NASDAQ: SIDU</div>
-<h2>Current price and chart</h2>
-<p class="chartnote">Chart and quote provided by TradingView. Free quotes are often delayed, so check your broker for an executable price. A chart is not a recommendation.</p>
+<div class="meta">NASDAQ: SIDU</div>
+<h2>Price</h2>
 <div class="tradingview-widget-container">
-  <div id="tradingview_sidu"></div>
-  <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/symbols/NASDAQ-SIDU/" rel="noopener" target="_blank"><span class="blue-text">SIDU chart</span></a> by TradingView</div>
-  <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
-  <script type="text/javascript">
-  new TradingView.widget({
-    "width": "100%",
-    "height": 420,
-    "symbol": "NASDAQ:SIDU",
-    "interval": "D",
-    "timezone": "America/New_York",
-    "theme": "light",
-    "style": "1",
-    "locale": "en",
-    "enable_publishing": false,
-    "allow_symbol_change": false,
-    "container_id": "tradingview_sidu"
-  });
+  <div class="tradingview-widget-container__widget"></div>
+  <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/symbols/NASDAQ-SIDU/" rel="noopener" target="_blank"><span class="blue-text">SIDU price</span></a> by TradingView</div>
+  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js" async>
+  {
+  "symbols": [["NASDAQ:SIDU|SIDU"]],
+  "chartOnly": false,
+  "width": "100%",
+  "height": 160,
+  "locale": "en",
+  "colorTheme": "light",
+  "isTransparent": true,
+  "autosize": false,
+  "backgroundColor": "#ffffff",
+  "lineColor": "#2962FF",
+  "scalePosition": "right",
+  "fontFamily": "-apple-system, BlinkMacSystemFont, Trebuchet MS, Roboto, Ubuntu, sans-serif",
+  "fontSize": 14,
+  "noTimeScale": false,
+  "valuesTracking": "1",
+  "changeMode": "price-and-percent",
+  "chartType": "area",
+  "hideDateRanges": true,
+  "hideSymbolLogo": true
+  }
   </script>
 </div>
-<p class="buylink">Want to trade it? <a class="tradebtn" href="https://robinhood.com/stocks/SIDU" target="_blank" rel="noopener">Trade SIDU on Robinhood</a> — opens Robinhood in a new tab. This page has no account, places no orders, and earns no commission.</p>
+<p class="note">Price and quote by TradingView. Free quotes may be delayed — check the broker for an executable price.</p>
+</div>
+
+<div class="card">
+<div class="meta">Where shares are traded</div>
+<h2>If you're interested in buying shares</h2>
+<p class="note">These brokers let you search for the ticker SIDU. This is a plain list, not a recommendation — do your own research first.</p>
+<ul>
+<li><a href="https://robinhood.com/stocks/SIDU" target="_blank" rel="noopener">Robinhood</a> — direct SIDU page</li>
+<li><a href="https://www.fidelity.com/" target="_blank" rel="noopener">Fidelity</a> — search SIDU on their site</li>
+<li><a href="https://www.schwab.com/" target="_blank" rel="noopener">Charles Schwab</a> — search SIDU on their site</li>
+<li><a href="https://us.etrade.com/" target="_blank" rel="noopener">E*TRADE</a> — search SIDU on their site</li>
+<li><a href="https://www.interactivebrokers.com/" target="_blank" rel="noopener">Interactive Brokers</a> — search SIDU on their site</li>
+</ul>
+<p class="note">This page has no account, places no orders, and earns no commission from these links.</p>
 </div>
 
 <div class="card">
@@ -99,7 +116,7 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;color:v
 <footer>
 <p>Filings come from the U.S. Securities and Exchange Commission, EDGAR. The company wrote them; this page only summarizes them.</p>
 <p>Summaries were made locally with a free open model. No account, no payment, no personal data.</p>
-<p>Price chart by TradingView; free quotes may be delayed. The broker link is for convenience only.</p>
+<p>Price by TradingView; free quotes may be delayed. Broker links are for convenience only.</p>
 <p><a href="https://github.com/porkwrld999/plain-filing">Source and rebuild instructions</a></p>
 </footer>
 </main>
