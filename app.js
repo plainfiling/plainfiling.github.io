@@ -11,6 +11,7 @@ const DEFAULT_T = {ticker:'SIDU',cik:1879726,name:'Sidus Space, Inc.',exchange:'
 let filings = [];
 let current = DEFAULT_T;
 let saved = [];
+let viewMode = 'explained';
 try { saved = JSON.parse(localStorage.getItem('plainFilingTickers') || '[]'); } catch (e) { saved = []; }
 
 const FORMS = {
@@ -87,6 +88,8 @@ document.getElementById('search').addEventListener('input', renderDrawer);
 
 function gotoFiling(i){
   closeDrawer();
+  const target = filings.find(f => f.idx === i);
+  if (target && !(target.bullets && target.bullets.length)) viewMode = 'all';
   sortSel.value = 'newest';
   formSel.value = 'all';
   render();
@@ -110,6 +113,7 @@ function buildFormFilter(){
 
 function visible(){
   let a = filings.slice();
+  if (viewMode === 'explained') a = a.filter(x => x.bullets && x.bullets.length);
   const f = formSel.value;
   if (f !== 'all') a = a.filter(x => x.form === f);
   const s = sortSel.value;
@@ -122,7 +126,10 @@ function visible(){
 
 function render(){
   const a = visible();
-  document.getElementById('count').textContent = a.length + ' of ' + filings.length + ' filings';
+  const explained = filings.filter(f => f.bullets && f.bullets.length).length;
+  document.getElementById('count').textContent = a.length + ' shown · ' + explained + ' explained of ' + filings.length;
+  document.getElementById('viewToggle').textContent = viewMode === 'explained'
+    ? 'Show all ' + filings.length + ' filings' : 'Show explained only';
   document.getElementById('cards').innerHTML = a.map(f => {
     let h = '<div class="card" id="filing-' + f.idx + '"><div class="meta">' + esc(f.form) + ' · filed ' + esc(f.date);
     if (f.reportDate && f.reportDate !== f.date) h += ' · report ' + esc(f.reportDate);
@@ -144,6 +151,10 @@ function render(){
 }
 sortSel.addEventListener('change', render);
 formSel.addEventListener('change', render);
+document.getElementById('viewToggle').addEventListener('click', () => {
+  viewMode = viewMode === 'explained' ? 'all' : 'explained';
+  render();
+});
 
 function renderChart(t){
   const host = document.getElementById('chartHost');
@@ -208,6 +219,7 @@ function selectTicker(t, quiet){
   searchInput.value = '';
   results.hidden = true;
   sortSel.value = 'newest';
+  viewMode = 'explained';
   loadFilings(t);
   if (!quiet) window.scrollTo({top:0, behavior:'smooth'});
 }
@@ -259,9 +271,11 @@ async function loadFilings(t){
       });
     }
     const withSummary = filings.filter(f => f.bullets.length).length;
+    viewMode = withSummary ? 'explained' : 'all';
     document.getElementById('summaryNote').textContent =
-      'All ' + filings.length + ' filings are listed with links to the originals.' +
-      (withSummary ? ' The ' + withSummary + ' newest substantive filings also have plain-word summaries made on this PC.' : ' Plain-word summaries are not written for this ticker yet — use the original links.');
+      withSummary
+        ? 'Showing the ' + withSummary + ' filings with plain-word summaries. Use the button below to see all ' + filings.length + ' filings from the SEC.'
+        : 'No plain-word summaries for this ticker yet — all ' + filings.length + ' filings are listed with links to the originals.';
     buildFormFilter();
     renderDrawer();
     render();
