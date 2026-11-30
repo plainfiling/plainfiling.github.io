@@ -1,4 +1,4 @@
-:root{--bg:#f7f5f0;--panel:#fff;--ink:#1c1c1c;--muted:#5c5c5c;--line:#d9d5cc;--accent:#1a5d3a}
+﻿:root{--bg:#f7f5f0;--panel:#fff;--ink:#1c1c1c;--muted:#5c5c5c;--line:#d9d5cc;--accent:#1a5d3a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,'Times New Roman',serif;padding-top:64px}
 .topbar{position:fixed;top:0;left:0;right:0;height:56px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 14px;z-index:50}
@@ -39,7 +39,7 @@ h2{font-size:20px;margin:0 0 6px}
 .meta{font:12px/1.4 system-ui,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 ul{margin:12px 0;padding-left:22px}li{margin:6px 0}
 .why{font-style:italic;margin-top:12px}
-.meaning{margin-top:14px;padding:10px 12px;border-left:3px solid var(--accent);background:#f2efe8;border-radius:0 6px 6px 0}
+.meaning{margin-top:14px;padding:10px 12px;border-left:3px solid var(--accent);background:var(--surface-2,#f2efe8);border-radius:0 var(--radius,6px) var(--radius,6px) 0}
 .meaning p{margin:4px 0 0;font-size:14px}
 .note{font:13px/1.5 system-ui,sans-serif;color:var(--muted);margin:8px 0 0}
 a{color:var(--accent)}
