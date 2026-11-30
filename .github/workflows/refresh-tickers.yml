@@ -1,0 +1,59 @@
+name: Refresh SEC ticker list
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download public SEC ticker list and build browser file
+        run: |
+          curl -fsS -A "PlainFiling/1.0 (contact: plainfiling@example.com)" \
+            https://www.sec.gov/files/company_tickers_exchange.json -o sec_tickers.json
+          python3 - <<'PY'
+          import json
+
+          with open('sec_tickers.json', encoding='utf-8') as f:
+              data = json.load(f)
+
+          mapping = {
+              'Nasdaq': 'NASDAQ',
+              'NYSE': 'NYSE',
+              'OTC': 'OTC',
+              'CBOE': 'CBOE',
+              'TXSE': 'TXSE',
+          }
+
+          rows = []
+          for cik, name, ticker, exchange in data['data']:
+              rows.append('[%s,%d,%s,%s]' % (
+                  json.dumps(ticker),
+                  int(cik),
+                  json.dumps(name, ensure_ascii=False),
+                  json.dumps(mapping.get(exchange, exchange.upper())),
+              ))
+
+          with open('tickers.js', 'w', encoding='utf-8') as f:
+              f.write('const TICKER_LIST = [' + ','.join(rows) + '];\n')
+
+          print('Wrote %d tickers' % len(rows))
+          PY
+
+      - name: Commit the generated file
+        run: |
+          git config user.name "Plain Filing Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add tickers.js
+          if git diff --cached --quiet; then
+            echo "Ticker list unchanged"
+          else
+            git commit -m "Refresh SEC ticker list for search"
+            git push
+          fi
